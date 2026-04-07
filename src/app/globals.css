@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 262 83% 58%;
+    --radius: 1rem;
+
+    /* Custom Pastel Colors */
+    --pastel-blue: 204 100% 94%;
+    --pastel-purple: 280 67% 93%;
+    --pastel-green: 120 40% 94%;
+    --pastel-orange: 36 100% 94%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-slate-50 text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+.airport-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr 320px;
+  gap: 1.5rem;
+}
+
+@media (max-width: 1400px) {
+  .airport-grid {
+    grid-template-columns: 350px 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .airport-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gradient-btn {
+  @apply bg-gradient-to-r from-blue-500 to-purple-600 text-white hover:from-blue-600 hover:to-purple-700 border-none transition-all duration-300;
+}
+
+.runway-card {
+  @apply rounded-2xl border-none shadow-sm transition-all duration-300;
+}
+
+.runway-card-busy {
+  @apply bg-[#e3f2fd] border-l-8 border-blue-400;
+}
+
+.runway-card-free {
+  @apply bg-white border-2 border-dashed border-slate-100;
+}
+
+.plane-status-waiting { @apply text-orange-700 bg-orange-100 px-2.5 py-1 rounded-full text-[11px] font-bold; }
+.plane-status-running { @apply text-blue-700 bg-blue-100 px-2.5 py-1 rounded-full text-[11px] font-bold; }
+.plane-status-completed { @apply text-green-700 bg-green-100 px-2.5 py-1 rounded-full text-[11px] font-bold; }
